@@ -28,17 +28,17 @@ Most figures come from one survey of 150 power-loom workers in Ved Road and Amro
 Only 31% held a Surat Aadhaar. None held a ration card or a written rent agreement. Missing address proof was the main obstacle reported.
 
 ### Incomes are modest, so a lost day is costly
-![Income distribution](images/02_income_distribution.png)
+![Income distribution](02_income_distribution.png)
 
 Most workers earn Rs.11,000-19,000 a month. Single migrants reported sending home 40-60% of income. The ILO / Aajeevika / CMID report notes there is no paid leave.
 
 ### Service hours overlap with shift hours
-![Time clash](images/04_time_clash.png)
+![Time clash](04_time_clash.png)
 
 Mess-room workers run two 12-hour shifts. The same ILO report finds urban health centres hard to reach because of their timings, which pushes workers to costlier private care.
 
 ### Access to public services is low
-![Service access](images/03_service_access.png)
+![Service access](03_service_access.png)
 
 92% use private healthcare and 31% knew of government health schemes. Of the children recorded, 30% of school-age children were not in school.
 
