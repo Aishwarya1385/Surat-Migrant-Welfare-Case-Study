@@ -103,9 +103,7 @@ The ILO / Aajeevika / CMID report also recommends migrant facilitation centres, 
 | Cost per completed application | Decides between factory outreach and kiosks | Collect cost data in a pilot |
 | Local fixability of documents | Some problems depend on home-state records | Sample cases to find the local share |
 
-## Sources
-
-Full references are in [`sources.md`](sources.md).
+##
 
 ## License
 
