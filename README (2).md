@@ -23,7 +23,7 @@
 Most figures come from one survey of 150 power-loom workers in Ved Road and Amroli (Aajeevika Bureau, *Unlocking the Urban*). The sample is small and covers one industry, so the findings describe this group and should not be applied to all Surat migrants.
 
 ### Few workers hold Surat-based documents
-![Documentation gap](images/01_documentation_gap.png)
+![Documentation gap](01_documentation_gap.png)
 
 Only 31% held a Surat Aadhaar. None held a ration card or a written rent agreement. Missing address proof was the main obstacle reported.
 
