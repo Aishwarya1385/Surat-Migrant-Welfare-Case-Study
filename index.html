@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Improving Welfare Access for Migrant Workers in Surat</title>
+  <meta
+    name="claude:search"
+    content="Independent policy case study on welfare access for migrant power-loom workers in Surat, India. Charts show document gaps, incomes, shift hours and service access, followed by two proposed interventions, existing services and risks. Similar to a consulting case or policy brief."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #FFFCF4;
+      --panel: #E3F0FA;
+      --card: #FFFFFF;
+      --ink: #111314;
+      --navy: #14254F;
+      --mid: #5B84B1;
+      --brown: #B5532A;
+      --mute: #555555;
+      --line: #C9DCEC;
+      --hl: #FFFF00;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "Source Sans 3", Calibri, "Segoe UI", Arial, sans-serif;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 20px 70px;
+    }
+
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+      font-weight: 600;
+    }
+
+    h1, h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.2;
+      margin: 8px 0 12px;
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.25;
+      margin: 0 0 6px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 4px;
+      color: var(--navy);
+    }
+
+    .note {
+      font-style: italic;
+      color: var(--mute);
+      margin: 0 0 6px;
+    }
+
+    .sec {
+      margin-top: 48px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .hl {
+      background: var(--hl);
+      font-weight: 700;
+      padding: 0 3px;
+    }
+
+    .bl {
+      font-style: italic;
+      margin: 14px 2px 0;
+    }
+
+    .bl b {
+      font-weight: 700;
+    }
+
+    .src {
+      font-size: 13px;
+      color: var(--mute);
+      margin: 10px 2px 0;
+    }
+
+    .sub {
+      color: var(--mute);
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    /* Tables */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+      background: var(--card);
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    td:first-child {
+      font-weight: 600;
+    }
+
+    .sum td:first-child {
+      width: 150px;
+      color: var(--navy);
+    }
+
+    .tw {
+      overflow-x: auto;
+      border-radius: 10px;
+    }
+
+    .tw table {
+      min-width: 560px;
+    }
+
+    /* Horizontal bar charts */
+    .bars .row {
+      display: grid;
+      grid-template-columns: minmax(120px, 210px) 1fr 46px;
+      gap: 10px;
+      align-items: center;
+      margin: 9px 0;
+      font-size: 15px;
+    }
+
+    .track {
+      background: var(--panel);
+      border-radius: 4px;
+      height: 22px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 4px;
+    }
+
+    .fill.z {
+      width: 0;
+    }
+
+    .val {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .val.z {
+      color: var(--brown);
+    }
+
+    /* Column chart */
+    .cols {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 190px;
+    }
+
+    .col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .col i {
+      display: block;
+      width: 100%;
+      background: var(--navy);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .col.h i {
+      background: var(--brown);
+    }
+
+    .col small {
+      font-weight: 400;
+      color: var(--mute);
+      margin-top: 4px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    /* Timeline chart */
+    .tlrow {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 9px 0;
+      font-size: 14px;
+    }
+
+    .lane {
+      position: relative;
+      height: 28px;
+      background: var(--panel);
+      border-radius: 4px;
+    }
+
+    .seg {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticks {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    .tb {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--mute);
+    }
+
+    /* Layout & cards */
+    .pill {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 6px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .pill b {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 26px;
+      color: var(--brown);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    ol.s {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    ol.s li {
+      margin: 6px 0;
+    }
+
+    ol.s ul {
+      margin: 4px 0;
+      padding-left: 20px;
+    }
+
+    /* Process flowchart */
+    .flow {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+      margin: 16px 0;
+    }
+
+    .fn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 14px;
+      max-width: 420px;
+    }
+
+    .fn.q {
+      border-color: var(--navy);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .fa {
+      color: var(--mid);
+      line-height: 1;
+    }
+
+    .br {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .br .fn {
+      max-width: none;
+    }
+
+    .br small {
+      display: block;
+      color: var(--mute);
+      font-weight: 400;
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--mute);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="label">Independent case study · Migrant welfare access · Surat · December 2026</div>
+    <h1>Improving Welfare Access for Migrant Workers in Surat</h1>
+    <p class="note">Independent case study based on public research. This is a design proposal and has not been tested.</p>
+
+    <!-- Overview -->
+    <div class="sec">
+      <div class="label">Overview</div>
+      <h2>Executive summary</h2>
+      <div class="panel">
+        <div class="tw">
+          <table class="sum">
+            <tr>
+              <td>Problem</td>
+              <td>Migrant workers in Surat do not use welfare schemes available to them</td>
+            </tr>
+            <tr>
+              <td>Root causes</td>
+              <td>Missing or incorrect documents, and the cost of a lost working day</td>
+            </tr>
+            <tr>
+              <td>Proposal</td>
+              <td>Employer-linked outreach with two processing tracks, plus extended-hours appointment kiosks</td>
+            </tr>
+            <tr>
+              <td>Principle</td>
+              <td>Technology stays with the service provider, so workers need no digital skills</td>
+            </tr>
+            <tr>
+              <td>Key risks</td>
+              <td>Employer resistance, night-shift workers, and workers outside the formal workforce</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Problem -->
+    <div class="sec">
+      <div class="label">1 · Problem</div>
+      <h2>Migrants face two barriers to welfare: documents and time</h2>
+      <div class="two">
+        <div class="card">
+          <div class="pill">
+            <b>01</b>
+            <h3>Documents</h3>
+          </div>
+          <p style="margin: 0">
+            Many workers lack <span class="hl">address proof</span>, a Surat bank account or a ration card, and some find digital government systems hard to use.
+          </p>
+        </div>
+        <div class="card">
+          <div class="pill">
+            <b>02</b>
+            <h3>Time</h3>
+          </div>
+          <p style="margin: 0">
+            Most workers are paid by the piece or by the day and have <span class="hl">no paid leave</span>. A visit to a government office costs a day’s pay, and offices are open during working hours.
+          </p>
+        </div>
+      </div>
+      <p class="bl"><b>Bottom line:</b> welfare access depends on documents and on time, so the intervention has to reduce both.</p>
+    </div>
+
+    <!-- Section 2: Evidence -->
+    <div class="sec">
+      <div class="label">2 · Evidence</div>
+      <h2>The evidence</h2>
+      <p class="sub">
+        Most figures come from one survey of 150 power-loom workers in Ved Road and Amroli (Aajeevika Bureau, <i>Unlocking the Urban</i>). The sample is small and covers one industry, so the findings describe this group and should not be applied to all Surat migrants.
+      </p>
+
+      <h3>Few workers hold Surat-based documents</h3>
+      <div class="panel">
+        <div class="card bars" id="c1"></div>
+      </div>
+      <p class="src">
+        Only 31% held a Surat Aadhaar. None held a ration card or a written rent agreement. Missing address proof was the main obstacle reported.
+      </p>
+
+      <h3 style="margin-top: 28px">Incomes are modest, so a lost day is costly</h3>
+      <div class="panel">
+        <div class="card">
+          <div class="cols" id="c2"></div>
+          <p class="sub" style="margin: 10px 0 0; text-align: center">Workers by monthly income, Rs. thousand (n=150)</p>
+        </div>
+      </div>
+      <p class="src">
+        Most workers earn Rs.11,000-19,000 a month. Single migrants reported sending home 40-60% of income. The ILO / Aajeevika / CMID report notes there is no paid leave.
+      </p>
+
+      <h3 style="margin-top: 28px">Service hours overlap with shift hours</h3>
+      <div class="panel">
+        <div class="card">
+          <div id="c3"></div>
+          <div class="ticks">
+            <span></span>
+            <div class="tb">
+              <span>00</span>
+              <span>06</span>
+              <span>12</span>
+              <span>18</span>
+              <span>24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="src">
+        Mess-room workers run two 12-hour shifts. The same ILO report finds urban health centres hard to reach because of their timings, which pushes workers to costlier private care. Office hours of about 10:00-17:30 are an assumption; check them locally.
+      </p>
+
+      <h3 style="margin-top: 28px">Access to public services is low</h3>
+      <div class="panel">
+        <div class="card bars" id="c4"></div>
+      </div>
+      <p class="src">
+        92% use private healthcare and 31% knew of government health schemes. Of the children recorded, 30% of school-age children were not in school. Bases differ by item: workers (n=150) or children (n=71).
+      </p>
+
+      <h3 style="margin-top: 28px">Supporting findings from other sources</h3>
+      <div class="tw">
+        <table>
+          <tr>
+            <th>Finding</th>
+            <th>Source</th>
+          </tr>
+          <tr>
+            <td>Factory, ESI and PF registrations are unreliable for identifying migrant workers</td>
+            <td>India Exclusion Report</td>
+          </tr>
+          <tr>
+            <td>For some groups the barrier is lack of a network to approach institutions, not lack of awareness</td>
+            <td>Aajeevika Bureau, research on Adivasi migrants in Surat textiles</td>
+          </tr>
+          <tr>
+            <td>Banking access under 33% in a sample of 43,000+ registered Odisha migrants</td>
+            <td>Odisha State Migration Profile</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 3: Proposal -->
+    <div class="sec">
+      <div class="label">3 · Proposal</div>
+      <h2>Two interventions reduce both barriers</h2>
+      <div class="panel two" style="padding: 12px">
+        <div class="card">
+          <div class="pill">
+            <b>01</b>
+            <div>
+              <h3>Employer-linked outreach</h3>
+              <span class="sub" style="margin: 0">Addresses documents</span>
+            </div>
+          </div>
+          <ol class="s">
+            <li>Reach workers through factories and textile associations.</li>
+            <li>Screen documents with a paper (OMR) form against scheme requirements.</li>
+            <li>
+              Route workers into two tracks:
+              <ul>
+                <li><b>Complete documents:</b> direct to an application-processing team.</li>
+                <li><b>Missing or incorrect documents:</b> to a remediation team, for example for Aadhaar corrections.</li>
+              </ul>
+            </li>
+            <li>Counsel each worker on eligible schemes and the documents to bring.</li>
+            <li>In a later phase, agree bulk filing or designated submission with the Surat Municipal Corporation (SMC).</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="pill">
+            <b>02</b>
+            <div>
+              <h3>Extended-hours kiosks</h3>
+              <span class="sub" style="margin: 0">Addresses time</span>
+            </div>
+          </div>
+          <ul style="margin: 8px 0 0; padding-left: 20px">
+            <li>Kiosks in migrant-dense areas, open into the evening and possibly until midnight, staffed by men and women.</li>
+            <li>Appointments to reduce queues.</li>
+            <li>The outreach record is linked to the appointment, so staff know which documents are missing.</li>
+            <li>Booking by WhatsApp chatbot for workers with internet, and by phone for those without.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 26px">How workers move through the process</h3>
+      <div class="flow">
+        <div class="fn">Outreach through factories and employer associations</div>
+        <div class="fa">↓</div>
+        <div class="fn">Paper form checks documents against scheme requirements</div>
+        <div class="fa">↓</div>
+        <div class="fn q">Documents complete?</div>
+        <div class="br">
+          <div>
+            <div class="fa" style="text-align: center">Yes ↓</div>
+            <div class="fn">Application-processing team</div>
+          </div>
+          <div>
+            <div class="fa" style="text-align: center">No ↓</div>
+            <div class="fn">
+              Documentation-remediation team
+              <small>then rejoins the application team</small>
+            </div>
+          </div>
+        </div>
+        <div class="fa">↓</div>
+        <div class="fn">Counselling on eligible schemes and documents to bring</div>
+        <div class="fa">↓</div>
+        <div class="fn">Later: bulk filing with SMC</div>
+      </div>
+      <p class="bl"><b>Bottom line:</b> the outreach finds and prepares workers, and the kiosks serve them outside working hours.</p>
+    </div>
+
+    <!-- Section 4: Fit -->
+    <div class="sec">
+      <div class="label">4 · Fit</div>
+      <h2>The proposal builds on existing services</h2>
+      <div class="tw">
+        <table>
+          <tr>
+            <th>Existing service</th>
+            <th>Current role</th>
+            <th>Added by this proposal</th>
+          </tr>
+          <tr>
+            <td>SMC Migrant Cell and entitlement camps</td>
+            <td>Outreach to migrants, including through industry</td>
+            <td>A standing document-based triage in place of periodic camps</td>
+          </tr>
+          <tr>
+            <td>Common Services Centres</td>
+            <td>Assisted-digital outlets run by village-level entrepreneurs</td>
+            <td>Evening hours and pre-screened visits</td>
+          </tr>
+          <tr>
+            <td>e-Shram</td>
+            <td>National worker registration</td>
+            <td>A pipeline of verified workers</td>
+          </tr>
+          <tr>
+            <td>Aadhaar / UIDAI services</td>
+            <td>Some updates online, others need physical authentication</td>
+            <td>A dedicated remediation track</td>
+          </tr>
+          <tr>
+            <td>Employer and textile associations</td>
+            <td>Possible reach channel</td>
+            <td>Company-to-company outreach</td>
+          </tr>
+        </table>
+      </div>
+      <p class="src" style="font-size: 15px; color: var(--ink)">
+        The ILO / Aajeevika / CMID report also recommends migrant facilitation centres, so the concept is <span class="hl">not new</span>. The contribution is the <span class="hl">triage step</span>, the shared record between outreach and appointments, and hours that match shifts. The first task is to map what these services already cover in Surat.
+      </p>
+    </div>
+
+    <!-- Section 5: Risks -->
+    <div class="sec">
+      <div class="label">5 · Risks</div>
+      <h2>Risks and open questions</h2>
+      <div class="tw">
+        <table>
+          <tr>
+            <th>Issue</th>
+            <th>Why it matters</th>
+            <th>Next step</th>
+          </tr>
+          <tr>
+            <td>Night-shift workers</td>
+            <td>Evening kiosks serve day-shift workers only; night shift starts at 7pm</td>
+            <td>Test a daytime or weekend channel</td>
+          </tr>
+          <tr>
+            <td>Employer resistance</td>
+            <td>Employers may fear PF and ESI inspections</td>
+            <td>Pilot with a few willing employers</td>
+          </tr>
+          <tr>
+            <td>Workers outside the workforce</td>
+            <td>Off-book workers and long contractor chains are hard to reach through employers</td>
+            <td>Use the kiosks as the second channel</td>
+          </tr>
+          <tr>
+            <td>Home-based and worksite-resident workers</td>
+            <td>Neither channel reaches them well</td>
+            <td>Test community-based outreach</td>
+          </tr>
+          <tr>
+            <td>Cost per completed application</td>
+            <td>Decides between factory outreach and kiosks</td>
+            <td>Collect cost data in a pilot</td>
+          </tr>
+          <tr>
+            <td>Local fixability of documents</td>
+            <td>Some problems depend on home-state records</td>
+            <td>Sample cases to find the local share</td>
+          </tr>
+        </table>
+      </div>
+      <p class="bl"><b>Bottom line:</b> build on what Surat already has, then test these risks in a small pilot.</p>
+    </div>
+
+    <footer>
+      <p>
+        <b>Sources:</b> Aajeevika Bureau, <i>Unlocking the Urban</i> · ILO / Aajeevika Bureau / CMID report on migrant workers · India Exclusion Report (protection of wages) · Odisha State Migration Profile · Aajeevika Bureau research on Adivasi migrants in Surat textiles.
+      </p>
+      <p>
+        Prepared independently as a case exercise from public research. Figures come from small samples and should not be generalised to all Surat migrants. Content licensed CC BY 4.0.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    function bars(id, items) {
+      var html = "";
+      items.forEach(function (it) {
+        var isZero = it[1] === 0;
+        html +=
+          '<div class="row">' +
+            '<span>' + it[0] + '</span>' +
+            '<div class="track">' +
+              '<div class="fill' + (isZero ? ' z' : '') + '" style="width:' + it[1] + '%"></div>' +
+            '</div>' +
+            '<span class="val' + (isZero ? ' z' : '') + '">' + it[1] + '%</span>' +
+          '</div>';
+      });
+      document.getElementById(id).innerHTML = html;
+    }
+
+    bars("c1", [
+      ["Aadhaar (Surat)", 31],
+      ["Voter ID", 23],
+      ["Bank account (Surat)", 21],
+      ["Ration card (Surat)", 0],
+      ["Written rent agreement", 0],
+      ["PDS access (Surat)", 0]
+    ]);
+
+    bars("c4", [
+      ["Use private healthcare", 92],
+      ["Aware of govt health schemes", 31],
+      ["School-age children not in school", 30],
+      ["Never received govt assistance", 20],
+      ["Family children who used Anganwadi", 15],
+      ["Children never immunised", 14]
+    ]);
+
+    (function renderIncomeChart() {
+      var data = [
+        ["7–9", 2],
+        ["9–11", 12],
+        ["11–13", 26],
+        ["13–15", 17],
+        ["15–17", 55],
+        ["17–19", 25],
+        ["19–21", 10],
+        ["21–23", 2],
+        ["23–25", 1]
+      ];
+      var html = "";
+      data.forEach(function (item) {
+        var isHighlight = item[0] === "15–17";
+        var height = (item[1] / 55) * 140;
+        html +=
+          '<div class="col' + (isHighlight ? ' h' : '') + '">' +
+            item[1] +
+            '<i style="height:' + height + 'px"></i>' +
+            '<small>' + item[0] + '</small>' +
+          '</div>';
+      });
+      document.getElementById("c2").innerHTML = html;
+    })();
+
+    (function renderTimelineChart() {
+      function pct(hour) {
+        return (hour / 24) * 100 + "%";
+      }
+
+      function seg(start, end, color, label) {
+        return (
+          '<div class="seg" style="left:' + pct(start) + ';width:' + pct(end - start) + ';background:' + color + '">' +
+            label +
+          '</div>'
+        );
+      }
+
+      var navy = "#14254F";
+      var grey = "#7d8896";
+      var brown = "#B5532A";
+
+      var rows = [
+        ["Shift A", seg(7, 19, navy, "Day 07–19")],
+        ["Shift B", seg(0, 7, navy, "Night") + seg(19, 24, navy, "Night 19–")],
+        ["Govt office*", seg(10, 17.5, grey, "Office hours")],
+        ["Proposed kiosk", seg(17, 24, brown, "Kiosk 17–24")]
+      ];
+
+      var html = "";
+      rows.forEach(function (row) {
+        html +=
+          '<div class="tlrow">' +
+            '<span>' + row[0] + '</span>' +
+            '<div class="lane">' + row[1] + '</div>' +
+          '</div>';
+      });
+      document.getElementById("c3").innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
